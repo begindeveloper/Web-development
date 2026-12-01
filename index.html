@@ -1,201 +1,318 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta http-equiv="X-UA-Compatible" content="IE=edge">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Portfolio</title>
-    <link rel="stylesheet" href="styles/style.css"/>
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500&family=Open+Sans:wght@300;400&family=Poppins:wght@400;600&family=Roboto:wght@400;500&display=swap" rel="stylesheet">
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" />
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Mary Eyeson |  Data Analyst</title>
+  <meta name="description" content="Mary Eyeson is a healthcare data analyst and Certified Pharmacy Technician in Dallas, TX, turning operational data into clear answers on care, cost, and risk.">
+  <meta property="og:title" content="Mary Eyeson | Healthcare Data Analyst">
+  <meta property="og:description" content="Pharmacy experience meets data analytics. Dashboards, investigations, and reporting that people can act on.">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%232B1D36'/%3E%3Ctext x='50%25' y='56%25' text-anchor='middle' dominant-baseline='middle' font-family='Georgia,serif' font-size='30' fill='%23C9A46A'%3EME%3C/text%3E%3C/svg%3E">
+
+  <!-- Apply saved / system theme before paint so there's no flash -->
+  <script>
+    (function () {
+      try {
+        var saved = localStorage.getItem('theme');
+        var dark = saved ? saved === 'dark' : window.matchMedia('(prefers-color-scheme: dark)').matches;
+        if (dark) document.documentElement.classList.add('dark');
+      } catch (e) {}
+    })();
+  </script>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:ital,opsz,wght@0,6..96,400..700;1,6..96,400..600&family=Instrument+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles/style.css">
 </head>
 
-    
 <body>
-    <section class="hero fade-in">
- <nav class="navbar">
-  <div class="container nav-content">
-    <a href="index.html">
-      <img class="logo" src="./images/BW and Color logos-04.png" alt="Mary Eyeson's Logo" />
-    </a>
-    <ul class="nav-links">
-      <li><a href="#about-me">About Me</a></li>
-      <li><a href="#certifications">Certifications</a></li>
-      <li><a href="#projects">Projects</a></li>
-      <li><a href="#contact-me">Contact Me</a></li>
-    </ul>
-    <div class="theme-toggle center">
-      <button class="button" onclick="toggleDarkMode()">🌙</button>
+  <a class="skip-link" href="#main">Skip to content</a>
+
+  <header class="site-header">
+    <div class="wrap header-inner">
+      <a class="wordmark" href="#top" aria-label="Mary Eyeson, back to top">M<span>E</span></a>
+
+      <nav class="site-nav" aria-label="Main">
+        <button class="menu-toggle" aria-expanded="false" aria-controls="nav-links">
+          <span class="menu-toggle-bars" aria-hidden="true"></span>
+          <span class="visually-hidden">Menu</span>
+        </button>
+        <ul id="nav-links" class="nav-links">
+          <li><a href="#about">About</a></li>
+          <li><a href="#projects">Projects</a></li>
+          <li><a href="#experience">Experience</a></li>
+          <li><a href="#certifications">Certifications</a></li>
+          <li><a href="#contact">Contact</a></li>
+        </ul>
+      </nav>
+
+      <button class="theme-toggle" type="button" aria-label="Switch to dark mode">
+        <svg class="icon-moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14.5A8.5 8.5 0 0 1 9.5 4a8.5 8.5 0 1 0 10.5 10.5Z"/></svg>
+        <svg class="icon-sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4.2"/><path d="M12 2v2.5M12 19.5V22M2 12h2.5M19.5 12H22M4.9 4.9l1.8 1.8M17.3 17.3l1.8 1.8M4.9 19.1l1.8-1.8M17.3 6.7l1.8-1.8"/></svg>
+      </button>
     </div>
-  </div>
-</nav>
+  </header>
 
-        
-        <div class="hero-area">
-          <div class="hero-text">
-            <h1>Mary Eyeson</h1>
-            <p>Data Analyst (Healthcare Analytics)</p>
-            <div class="button"><a href="#about-me">About Me</a></div>
-          </div>
-      
-          <div class="socials">
-            <a href="https://github.com/begindeveloper" class="icons">
-              <i class="fa-brands fa-github"></i>
-            </a>
-            <a href="https://www.linkedin.com/in/mary-ayisah-eyeson" class="icons">
-              <i class="fa-brands fa-linkedin"></i>
-            </a>
-          </div>
+  <main id="main">
+    <!-- HERO -->
+    <section class="hero" id="top">
+      <div class="wrap hero-inner">
+        <p class="hero-role">Healthcare data analyst, Dallas&ndash;Fort Worth</p>
+        <h1 class="hero-name">Mary<br>Eyeson</h1>
+        <p class="hero-lede">I've worked the pharmacy counter and the dashboard. I turn messy operational data into clear answers for teams deciding on care, cost, and risk.</p>
+        <div class="hero-actions">
+          <a class="btn btn-solid" href="#projects">See my projects</a>
+          <a class="btn btn-line" href="https://www.canva.com/design/DAGL_1QN_O4/D5ig5MzLQAV767O4Fhee1g/view?utm_content=DAGL_1QN_O4&amp;utm_campaign=designshare&amp;utm_medium=link2&amp;utm_source=uniquelinks&amp;utlId=hf2b184739c" target="_blank" rel="noopener">View my CV</a>
         </div>
-      </section>
-      
+      </div>
 
+      <!-- Signature: a heartbeat that resolves into a rising trend line -->
+      <svg class="pulse" viewBox="0 0 1200 220" preserveAspectRatio="none" aria-hidden="true" focusable="false">
+        <path class="pulse-grid" d="M0 60H1200M0 120H1200M0 180H1200"/>
+        <path class="pulse-line" d="M0 160 H250 L268 150 L282 162 L300 52 L322 205 L340 128 L356 160 H520 L600 150 L680 142 L760 118 L840 124 L920 92 L1000 80 L1080 52 L1200 30"/>
+        <g class="pulse-dots">
+          <circle cx="760" cy="118" r="4.5"/>
+          <circle cx="920" cy="92" r="4.5"/>
+          <circle cx="1080" cy="52" r="4.5"/>
+        </g>
+      </svg>
+    </section>
 
-<!--ABOUT ME-->
-    <section class="sub-section fade-in" id="about-me">
-      <div class="about-container">
-        <div class="headshot-container">
-          <img class="headshot" src="./images/headshot.JPG" alt="Mary's Headshot" />
-        </div>
-        <div class="information">
-          <h2>About Me</h2>
-          <p>
-            Hi, I'm <strong>Mary Eyeson</strong> — a passionate and motivated Data Analyst with a Bachelor's degree in Computer Information Systems from the University of Houston.
-          </p>
-          <p>
-            I focus on delivering innovative, sustainable tech solutions that solve real-world problems, improve operational efficiency, and reduce costs. I'm skilled in <strong>programming</strong>, <strong>digital media</strong>, and proficient in both <strong>Microsoft</strong> and <strong>Google Suites</strong>.
-          </p>
-          <p>
-            My mission is to use technology to make a meaningful impact while continually learning and growing as a developer and strategist.
-          </p>
-          <a class="button" href="https://www.canva.com/design/DAGL_1QN_O4/D5ig5MzLQAV767O4Fhee1g/view?utm_content=DAGL_1QN_O4&utm_campaign=designshare&utm_medium=link2&utm_source=uniquelinks&utlId=hf2b184739c" target="_blank">
-            View CV
-          </a>
+    <!-- ABOUT -->
+    <section class="section" id="about" aria-labelledby="about-title">
+      <div class="wrap about-grid">
+        <figure class="portrait">
+          <img src="images/headshot.JPG" alt="Portrait of Mary Eyeson" width="440" height="550" loading="lazy">
+        </figure>
+
+        <div class="about-copy">
+          <h2 id="about-title" class="section-title">Where pharmacy meets data</h2>
+          <p class="lead">I'm a Certified Pharmacy Technician turned data analyst. Working inside a pharmacy taught me where healthcare data comes from (prescriptions, inventory, insurance, compliance) and why getting it right matters to patients.</p>
+          <p>Today I'm completing a master's in Advanced Data Analytics and working as a data analytics intern at FashionIndex, where I build Looker Studio dashboards and study user behavior with GA4 and Hotjar. I hold a B.S. in Computer Information Systems from the University of Houston.</p>
+
+          <dl class="strengths">
+            <div>
+              <dt>Clinical context</dt>
+              <dd>I know pharmacy workflows, medication safety, and the rules around regulated health data.</dd>
+            </div>
+            <div>
+              <dt>Investigative instinct</dt>
+              <dd>I follow an odd number until I know whether it's an error, a pattern, or a real signal.</dd>
+            </div>
+            <div>
+              <dt>Reporting that lands</dt>
+              <dd>Dashboards and briefs written for the person who has to make the decision.</dd>
+            </div>
+          </dl>
         </div>
       </div>
     </section>
 
+    <!-- PROJECTS -->
+    <section class="section section-tint" id="projects" aria-labelledby="projects-title">
+      <div class="wrap">
+        <div class="section-head">
+          <h2 id="projects-title" class="section-title">Selected work</h2>
+          <p class="section-intro">Analysis, dashboards, and models, from health surveys to consumer finance.</p>
+        </div>
+
+        <ol class="projects">
+          <li class="project">
+            <div class="project-meta">
+              <span class="project-type">Dashboard</span>
+              <span class="project-area">Health</span>
+            </div>
+            <div class="project-body">
+              <h3><a href="https://github.com/begindeveloper/MentalHealth_Excel_Project" target="_blank" rel="noopener">Mental health survey dashboard</a></h3>
+              <p>Cleaned and analyzed mental health survey responses, then built an Excel dashboard that shows who is affected, how often, and where support gaps appear.</p>
+            </div>
+            <ul class="tools" aria-label="Tools">
+              <li>Excel</li><li>Pivot tables</li><li>Data visualization</li>
+            </ul>
+          </li>
+
+          <li class="project">
+            <div class="project-meta">
+              <span class="project-type">Investigation</span>
+              <span class="project-area">Consumer finance</span>
+            </div>
+            <div class="project-body">
+              <h3>CFPB consumer complaints analysis</h3>
+              <p>Team project reviewing Consumer Financial Protection Bureau complaints about checking and savings accounts, testing which complaint characteristics relate to how companies respond.</p>
+              <p class="project-note">Write-up in progress</p>
+            </div>
+            <ul class="tools" aria-label="Tools">
+              <li>Data cleaning</li><li>Statistical analysis</li><li>Visualization</li>
+            </ul>
+          </li>
+
+          <li class="project">
+            <div class="project-meta">
+              <span class="project-type">Strategy</span>
+              <span class="project-area">Digital analytics</span>
+            </div>
+            <div class="project-body">
+              <h3>Supplier analytics at FashionIndex</h3>
+              <p>Designing a supplier-facing dashboard that reports views, clicks, saves, and inquiries for each business, with plain-language tooltips so non-analysts can read every metric.</p>
+              <p class="project-note">Internship work, details available on request</p>
+            </div>
+            <ul class="tools" aria-label="Tools">
+              <li>GA4</li><li>Looker Studio</li><li>Google Tag Manager</li><li>Hotjar</li>
+            </ul>
+          </li>
+
+          <li class="project">
+            <div class="project-meta">
+              <span class="project-type">Machine learning</span>
+              <span class="project-area">Prediction</span>
+            </div>
+            <div class="project-body">
+              <h3><a href="https://github.com/begindeveloper/Titanic-Machine-Learning-from-Disaster" target="_blank" rel="noopener">Titanic survival prediction</a></h3>
+              <p>Built and compared classification models on the Kaggle Titanic dataset to predict passenger survival from age, class, fare, and family size.</p>
+            </div>
+            <ul class="tools" aria-label="Tools">
+              <li>Python</li><li>pandas</li><li>scikit-learn</li><li>Kaggle</li>
+            </ul>
+          </li>
+        </ol>
+
+        <div class="toolkit">
+          <h3>Toolkit</h3>
+          <p>Python, pandas, scikit-learn, Excel, SAS, Looker Studio, Google Analytics 4, Google Search Console, Google Tag Manager, Hotjar, AWS, Microsoft 365, Google Workspace</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- EXPERIENCE -->
+    <section class="section" id="experience" aria-labelledby="experience-title">
+      <div class="wrap">
+        <div class="section-head">
+          <h2 id="experience-title" class="section-title">Experience</h2>
+        </div>
+
+        <ol class="timeline">
+          <li>
+            <p class="when">2026 to now</p>
+            <div>
+              <h3>Data Analytics Intern, FashionIndex</h3>
+              <ul>
+                <li>Report traffic, engagement, and conversion metrics from GA4 and Google Search Console.</li>
+                <li>Build Looker Studio performance dashboards for marketing and leadership.</li>
+                <li>Analyze heatmaps and session recordings in Hotjar to find where users drop off.</li>
+                <li>Help scope event tracking in Google Tag Manager and supplier-facing analytics.</li>
+              </ul>
+            </div>
+          </li>
+          <li>
+            <p class="when">Current</p>
+            <div>
+              <h3>Certified Pharmacy Technician</h3>
+              <ul>
+                <li>Process prescriptions accurately in a regulated, high-volume setting.</li>
+                <li>Work with medication inventory, insurance, and patient records every day.</li>
+              </ul>
+            </div>
+          </li>
+          <li>
+            <p class="when">In progress</p>
+            <div>
+              <h3>M.S., Advanced Data Analytics</h3>
+              <ul>
+                <li>Coursework in predictive analytics, AI in business, and executive reporting.</li>
+              </ul>
+            </div>
+          </li>
+          <li>
+            <p class="when">Graduated</p>
+            <div>
+              <h3>B.S., Computer Information Systems, University of Houston</h3>
+            </div>
+          </li>
+        </ol>
+      </div>
+    </section>
 
     <!-- CERTIFICATIONS -->
-<section class="sub-section" id="certifications">
-  <h2>Certifications</h2>
-  <div class="certification-container">
-    <!-- Card 1 -->
-    <div class="certification-card" data-aos="fade-up">
-      <img class="certification-image" src="https://ptcb.org/wp-content/uploads/2025/02/ptcb_logo.png" alt="PTCB Certification" />
-      <div class="certification-details">
-        <h3>Certified Pharmacy Technician</h3>
-        <p class="subtext">Issued July 2025 to July 2027</p>
-        <hr />
-        <p class="subtext">Skills: Cybersecurity · Cybersecurity Tools · Cybersecurity Incident Response · Networking · Network Security</p>
-      </div>
-    </div>
-
-    <!-- Card 2 -->
-    <div class="certification-card" data-aos="fade-up">
-      <img class="certification-image" src="images/awsdownload.jpeg" alt="AWS Certification" />
-      <div class="certification-details">
-        <h3>AWS Academy Graduate - AWS Academy MLU Machine Learning through Application</h3>
-        <p class="subtext">Issued May 2025</p>
-        <hr />
-        <p class="subtext">Skills: Machine Learning · AWS · Infrastructure · Networking · Security</p>
-      </div>
-    </div>
-
-    <!-- Card 3 -->
-    <div class="certification-card" data-aos="fade-up">
-      <img class="certification-image" src="./images/isc2.jpeg" alt="ISC2 Certification" />
-      <div class="certification-details">
-        <h3>ISC2 Certified in Cybersecurity</h3>
-        <p class="subtext">Issued June 2024</p>
-        <hr />
-        <p class="subtext">Skills: Cybersecurity · Tools · Incident Response · Networking</p>
-      </div>
-    </div>
-
-    <!-- Card 4 -->
-    <div class="certification-card" data-aos="fade-up">
-      <img class="certification-image" src="images/blue-belt-image-300x300.webp" alt="Innovation Engineering" />
-      <div class="certification-details">
-        <h3>Innovation Engineering Blue Belt</h3>
-        <p class="subtext">Issued July 1, 2022</p>
-        <hr />
-        <p class="subtext">Skills: Innovation Strategy · Creative Problem Solving · Unique Ideas</p>
-      </div>
-    </div>
-  </div>
-</section>
-
-
-
-<!-- PROJECTS -->
-<section id="projects" class="sub-section-alternative">
-  <h2>Projects</h2>
-  <!-- Python & Machine Learning -->
-  <div class="project-category">
-    <div class="project-container">
-      <!-- Example Project Card -->
-      <a href="mini_pages/DataAnalysis.html" class="project-card-link" data-aos="fade-up" data-aos-delay="200" aria-label="View Data Science and Analysis projects">
-        <div class="project-card">
-          <img class="project-image" src="images/dataScience.jpg" alt="Data Science" />
-          <h3>Data Science and Analysis</h3>
-          <p class="subtext">Projects in analytics, data wrangling, and machine learning.</p>
-          <span class="button">View All Projects →</span>
+    <section class="section section-tint" id="certifications" aria-labelledby="certs-title">
+      <div class="wrap">
+        <div class="section-head">
+          <h2 id="certs-title" class="section-title">Certifications</h2>
         </div>
-      </a>
+
+        <ul class="certs">
+          <li class="cert">
+            <img src="https://ptcb.org/wp-content/uploads/2025/02/ptcb_logo.png" alt="" width="64" height="64" loading="lazy">
+            <div>
+              <h3>Certified Pharmacy Technician (CPhT)</h3>
+              <p class="cert-issuer">PTCB, valid July 2025 to July 2027</p>
+              <p>Medication safety, pharmacy law and regulations, prescription processing, inventory management</p>
+            </div>
+          </li>
+          <li class="cert">
+            <img src="images/awsdownload.jpeg" alt="" width="64" height="64" loading="lazy">
+            <div>
+              <h3>Machine Learning through Application</h3>
+              <p class="cert-issuer">AWS Academy, May 2025</p>
+              <p>Machine learning, AWS infrastructure, networking, security</p>
+            </div>
+          </li>
+          <li class="cert">
+            <img src="images/isc2.jpeg" alt="" width="64" height="64" loading="lazy">
+            <div>
+              <h3>Certified in Cybersecurity (CC)</h3>
+              <p class="cert-issuer">ISC2, June 2024</p>
+              <p>Security principles, incident response, network security, access control</p>
+            </div>
+          </li>
+          <li class="cert">
+            <img src="images/blue-belt-image-300x300.webp" alt="" width="64" height="64" loading="lazy">
+            <div>
+              <h3>Innovation Engineering Blue Belt</h3>
+              <p class="cert-issuer">Innovation Engineering, July 2022</p>
+              <p>Innovation strategy, creative problem solving, idea development</p>
+            </div>
+          </li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- CONTACT -->
+    <section class="contact" id="contact" aria-labelledby="contact-title">
+      <div class="wrap">
+        <h2 id="contact-title" class="contact-title">Hiring an analyst who understands healthcare from the inside?</h2>
+        <a class="contact-email" href="mailto:msa.eyeson@gmail.com">msa.eyeson@gmail.com</a>
+        <ul class="contact-links">
+          <li>
+            <a href="https://www.linkedin.com/in/mary-ayisah-eyeson" target="_blank" rel="noopener">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4.98 3.5a2.5 2.5 0 1 1 0 5 2.5 2.5 0 0 1 0-5ZM3 9.75h4V21H3V9.75Zm6.5 0h3.8v1.6h.06c.53-1 1.84-2.05 3.78-2.05 4.04 0 4.86 2.5 4.86 5.75V21h-4v-5.3c0-1.27-.02-2.9-1.84-2.9-1.84 0-2.12 1.38-2.12 2.8V21h-4V9.75Z"/></svg>
+              LinkedIn
+            </a>
+          </li>
+          <li>
+            <a href="https://github.com/begindeveloper" target="_blank" rel="noopener">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2a10 10 0 0 0-3.16 19.49c.5.09.68-.22.68-.48v-1.7c-2.78.6-3.37-1.2-3.37-1.2-.45-1.15-1.11-1.46-1.11-1.46-.9-.62.07-.6.07-.6 1 .07 1.53 1.03 1.53 1.03.9 1.52 2.34 1.08 2.91.83.09-.65.35-1.08.63-1.33-2.22-.25-4.55-1.11-4.55-4.94 0-1.09.39-1.98 1.03-2.68-.1-.25-.45-1.27.1-2.65 0 0 .84-.27 2.75 1.02a9.5 9.5 0 0 1 5 0c1.91-1.3 2.75-1.02 2.75-1.02.55 1.38.2 2.4.1 2.65.64.7 1.03 1.59 1.03 2.68 0 3.84-2.34 4.68-4.57 4.93.36.31.68.92.68 1.85v2.75c0 .27.18.58.69.48A10 10 0 0 0 12 2Z"/></svg>
+              GitHub
+            </a>
+          </li>
+          <li>
+            <span>
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2a7 7 0 0 0-7 7c0 5.25 7 13 7 13s7-7.75 7-13a7 7 0 0 0-7-7Zm0 9.5A2.5 2.5 0 1 1 12 6.5a2.5 2.5 0 0 1 0 5Z"/></svg>
+              Dallas, TX. Open to remote and hybrid roles.
+            </span>
+          </li>
+        </ul>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap footer-inner">
+      <p>&copy; <span id="year">2026</span> Mary Eyeson</p>
+      <a href="#top">Back to top</a>
     </div>
-  </div>
-</section>
+  </footer>
 
-
-
-    
-<!-- FOOTER -->
-<footer id="contact-me" class="footer">
-  <div class="footer-container">
-    <h2>Contact Me</h2>
-    
-    <div class="footer-grid">
-
-      <!-- Website -->
-      <div class="footer-item" data-aos="fade-up" data-aos-delay="100">
-        <i class="fa-solid fa-globe footer-icon"></i>
-        <p><span>Portfolio Website:</span> <a href="https://begindeveloper.github.io/Web-development/" target="_blank">Portfolio</a></p>
-      </div>
-
-      <!-- Github -->
-      <div class="footer-item" data-aos="fade-up" data-aos-delay="100">
-        <i class="fa-brands fa-github footer-icon"></i>
-        <p><span>Github:</span> <a href="https://github.com/begindeveloper" target="_blank">begindeveloper</a></p>
-      </div>
-
-      <!-- Location -->
-     <div class="footer-item" data-aos="fade-up" data-aos-delay="100">
-        <i class="fa fa-map-marker footer-icon"></i>
-        <p><span>Location:</span> <a href="https://maps.app.goo.gl/8Va25QJ8JiuhDQjH9" target="_blank">Dallas, TX, USA</a></p>
-      </div>
-
-      <!-- Email -->
-      <div class="footer-item" data-aos="fade-up" data-aos-delay="100">
-        <i class="fa fa-paper-plane footer-icon"></i>
-        <p><span>Email:</span> <a href="mailto:msa.eyeson@gmail.com">msa.eyeson@gmail.com</a></p>
-      </div>
-    </div>
-    <p class="copyright">© 2025 Mary Eyeson. All rights reserved.</p>
-  </div>
-</footer>
-
-        
-    <script  type="text/javascript" src="../Web-development/app.js"></script>
-    <script src="https://kit.fontawesome.com/fa3a317125.js" crossorigin="anonymous"></script>
-    <!-- AOS JS -->
-    <script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
-    <!-- AOS JS -->
-    <script src="https://cdn.jsdelivr.net/npm/aos@2.3.4/dist/aos.js"></script>
-    <script>
-      AOS.init();
-    </script>
+  <script src="app.js" defer></script>
 </body>
 </html>
