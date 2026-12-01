@@ -1,72 +1,63 @@
-document.addEventListener('DOMContentLoaded', function() {
-    // ---- 1. Mobile Menu Toggle ----
-    // This section is kept the same as before.
-    const hamburger = document.getElementById('hamburger');
-    const navLinks = document.getElementById('nav-list');
+// Mark that JS is running (enables the hero load animation)
+document.documentElement.classList.add('js');
 
-    if (hamburger && navLinks) {
-        hamburger.addEventListener('click', () => {
-            navLinks.classList.toggle('show');
-        });
-    }
+// ---------- Dark mode ----------
+(function () {
+  const root = document.documentElement;
+  const btn = document.querySelector('.theme-toggle');
+  if (!btn) return;
 
-    // ---- 2. Dark Mode Toggle (Updated) ----
-    // Select the dark mode toggle button by its class
-    const darkToggleBtn = document.querySelector('.theme-toggle .button');
+  const label = () =>
+    btn.setAttribute('aria-label', root.classList.contains('dark') ? 'Switch to light mode' : 'Switch to dark mode');
+  label();
 
-    function toggleDarkMode() {
-        // Toggle the 'dark-mode' class on the body
-        document.body.classList.toggle('dark-mode');
-        // Save the user's preference to local storage
-        localStorage.setItem('theme', document.body.classList.contains('dark-mode') ? 'dark' : 'light');
-    }
+  btn.addEventListener('click', () => {
+    root.classList.toggle('dark');
+    try { localStorage.setItem('theme', root.classList.contains('dark') ? 'dark' : 'light'); } catch (e) {}
+    label();
+  });
+})();
 
-    // Set the theme on page load based on local storage
-    if (localStorage.getItem('theme') === 'dark') {
-        document.body.classList.add('dark-mode');
-    }
+// ---------- Mobile menu ----------
+(function () {
+  const toggle = document.querySelector('.menu-toggle');
+  const links = document.getElementById('nav-links');
+  if (!toggle || !links) return;
 
-    // Attach the event listener to the dark mode button
-    if (darkToggleBtn) {
-        darkToggleBtn.addEventListener('click', toggleDarkMode);
-    }
+  const setOpen = (open) => {
+    toggle.setAttribute('aria-expanded', String(open));
+    links.classList.toggle('open', open);
+  };
 
-    // ---- 3. Project Card Filtering ----
-    // This section is kept the same as before.
-    const filterButtons = document.querySelectorAll('.filter-btn');
-    const projectCards = document.querySelectorAll('.project-card-link');
+  toggle.addEventListener('click', () => setOpen(toggle.getAttribute('aria-expanded') !== 'true'));
+  links.addEventListener('click', (e) => { if (e.target.closest('a')) setOpen(false); });
+  document.addEventListener('keydown', (e) => { if (e.key === 'Escape') setOpen(false); });
+  window.addEventListener('resize', () => { if (window.innerWidth > 820) setOpen(false); });
+})();
 
-    filterButtons.forEach(button => {
-        button.addEventListener('click', () => {
-            const filter = button.dataset.filter;
-            filterButtons.forEach(btn => btn.classList.remove('active'));
-            button.classList.add('active');
+// ---------- Header border on scroll + active nav link ----------
+(function () {
+  const header = document.querySelector('.site-header');
+  const onScroll = () => header && header.classList.toggle('scrolled', window.scrollY > 8);
+  window.addEventListener('scroll', onScroll, { passive: true });
+  onScroll();
 
-            projectCards.forEach(card => {
-                const category = card.dataset.category;
-                if (filter === 'all' || category === filter) {
-                    card.style.display = 'block';
-                } else {
-                    card.style.display = 'none';
-                }
-            });
-        });
+  const navLinks = [...document.querySelectorAll('.nav-links a[href^="#"]')];
+  const sections = navLinks.map((a) => document.querySelector(a.getAttribute('href'))).filter(Boolean);
+  if (!('IntersectionObserver' in window) || !sections.length) return;
+
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach((entry) => {
+      if (!entry.isIntersecting) return;
+      navLinks.forEach((a) => a.classList.toggle('active', a.getAttribute('href') === '#' + entry.target.id));
     });
+  }, { rootMargin: '-45% 0px -50% 0px' });
 
-    // ---- 4. Fade-in Animation on Scroll ----
-    // This section is kept the same as before.
-    const fadeInElements = document.querySelectorAll('.fade-in');
+  sections.forEach((s) => observer.observe(s));
+})();
 
-    const observer = new IntersectionObserver((entries, observer) => {
-        entries.forEach(entry => {
-            if (entry.isIntersecting) {
-                entry.target.classList.add('visible');
-                observer.unobserve(entry.target);
-            }
-        });
-    }, { threshold: 0.1 });
-
-    fadeInElements.forEach(element => {
-        observer.observe(element);
-    });
-});
+// ---------- Footer year ----------
+(function () {
+  const year = document.getElementById('year');
+  if (year) year.textContent = new Date().getFullYear();
+})();
